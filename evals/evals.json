@@ -1,0 +1,49 @@
+{
+  "skill_name": "dev-mvp-spec",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Initialize a new schema 4 paired MVP specification workspace at /tmp/mvs-eval-1-spec and implementation repo at /tmp/mvs-eval-1, then run global --check and --status.",
+      "expected_output": "Both workspaces are initialized with schema 4 managed AGENTS.md blocks (full authority rules in spec, pointer rules in implementation), GOAL.md pairs them reciprocally, global --check exits 0, and --status prints Task/Finding/Review/Audit counts including zeroes.",
+      "files": [],
+      "expectations": [
+        "dev-mvp-spec --check /tmp/mvs-eval-1-spec exits 0",
+        "Specification AGENTS.md contains dev-mvp-spec:rules:start and implementation AGENTS.md contains dev-mvp-spec:implementation:start",
+        "--status outputs counts for Task, Finding, Review, and Audit including zero values"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "In a schema 4 MVP spec workspace with an active Delivery, Stage, and Task T01, pause T01 while waiting on an external API decision and verify all affected state rows update atomically.",
+      "expected_output": "T01 transitions to paused together with affected Stage/Delivery state in a single validated change, and global --check continues to exit 0.",
+      "files": [],
+      "expectations": [
+        "Task T01 State is paused after --pause --task T01",
+        "Stage and Delivery consistency invariants pass global --check (exit 0)",
+        "Resuming without verifying blockers does not bypass validation"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Inspect handoff record status and check integrity for task INIT-01 in a spec workspace that has an unsealed or drifted handoffs/*.json file.",
+      "expected_output": "Read-only --handoff-check rejects records missing a matching out-of-project authority anchor or failing worktree/receipt verification without mutating project state.",
+      "files": [],
+      "expectations": [
+        "--handoff-check exits 1 on unsealed or drifted handoff record",
+        "No files in spec or implementation workspace are modified by --handoff-status or --handoff-check",
+        "Error output clearly identifies the missing anchor or drift defect"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Run --check against a directory whose AGENTS.md already carries a dev-review-loop or dev-quick-test managed rules marker.",
+      "expected_output": "Checker refuses to mix workflow authorities and reports MVS900 framework-conflict with exit code 1, leaving AGENTS.md unchanged.",
+      "files": [],
+      "expectations": [
+        "dev-mvp-spec --check exits 1 with MVS900 framework-conflict",
+        "Existing AGENTS.md bytes remain unchanged",
+        "Both dev-review-loop:rules:start and dev-quick-test:rules:start trigger MVS900"
+      ]
+    }
+  ]
+}

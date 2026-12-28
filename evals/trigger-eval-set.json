@@ -1,0 +1,22 @@
+[
+  {"query": "我们新建了一个 SaaS 项目，想把 PRD/架构/任务规格仓放在 /srv/repos/billing-spec，代码实现仓放在同级 /srv/repos/billing，请按双工作区 schema 4 规则初始化并建立配对关系。", "should_trigger": true},
+  {"query": "帮我检查一下 /work/crm-spec 这套规格工作区和配对实现仓有没有权威漂移、未声明的文件或者 Stage/Delivery 映射不一致的问题，重点诊断任务 S2-04。", "should_trigger": true},
+  {"query": "Our old MVP spec repo at /repos/search-spec is still on schema 3 with existing TODOs.md and archive/ records; please migrate it safely to schema 4 with backups under .dev-mvp-spec/migrations/schema3/.", "should_trigger": true},
+  {"query": "Initialize a paired spec workspace and implementation repository for my new analytics MVP so product specs live in one repo and source code plus runtime evidence live in its sibling.", "should_trigger": true},
+  {"query": "看一下当前双工作区 MVP 项目里每个 Task、Finding、Review 和 Audit 状态的具体计数（包括值为 0 的状态），不要改动任何状态文件。", "should_trigger": true},
+  {"query": "外部支付网关字段还没定，先把规格工作区里正在进行的任务 T03 暂停掉，并把受影响的 Stage 和 Delivery 状态作为一个校验过的变更同步落盘。", "should_trigger": true},
+  {"query": "Task T01 in /repos/portal-spec is already complete and passes global checks; archive its Task, Evidence, and Finding rows into archive/TODOs-T01.md while keeping historical revisions intact.", "should_trigger": true},
+  {"query": "准备把任务 S7-07 派发给实现子代理了，请先签发并封存项目外的 handoff authority anchor，等它回来再按独立验证回执路径重新封存 verified 状态。", "should_trigger": true},
+  {"query": "Please run a read-only health diagnosis on all registered paired spec/implementation workspaces to check package files, doc flag parity, registry entries, framework boundaries, and handoff drift.", "should_trigger": true},
+  {"query": "继续推进 /repos/ledger-spec 这个双工作区 MVP 项目：按 active Delivery、最早就绪 Stage 和优先级选出下一个可执行的任务，跑完实现后做独立 review 和 audit。", "should_trigger": true},
+  {"query": "帮我在单仓库项目 /repos/web-app 里初始化一个由 TODOs.md 和累计 CHECKLIST-xxx.md 治理的多轮评审迭代循环。", "should_trigger": false},
+  {"query": "我想对 src/webhook/parser.py 做一轮单轮快速开发和 Mock API 弱验证，如果有失败项直接记进报告里，不要在同一个单元里迭代修复。", "should_trigger": false},
+  {"query": "直接帮我审查 docs/PRD-v2.md 这份产品需求文档有没有逻辑矛盾、缺漏章节或表述含糊的地方，不需要建任务账本。", "should_trigger": false},
+  {"query": "登录接口 POST /api/login 报 500 了，帮我查出原因改好代码并重跑 pytest 单元测试。", "should_trigger": false},
+  {"query": "帮我把当前 feature/oauth 分支 rebase 到 main，解决 package.json 的合并冲突。", "should_trigger": false},
+  {"query": "Review this pull request diff across three commits for coding style, security issues, and accidental regressions.", "should_trigger": false},
+  {"query": "根据 src/routes/orders.ts 写一份新的 REST API 文档，附上请求参数表和 curl 调用示例。", "should_trigger": false},
+  {"query": "我要把一个前后端分离的 monorepo 目录 apps/web 和 apps/api 抽成两个独立 npm 包，顺便把 CI 流水线配好。", "should_trigger": false},
+  {"query": "帮我给仓库根目录的 README.md 更新安装说明、版本徽章和最近三个版本的 Changelog。", "should_trigger": false},
+  {"query": "查一下本机现在安装并启用了哪些全局技能，给我列一份能力菜单。", "should_trigger": false}
+]

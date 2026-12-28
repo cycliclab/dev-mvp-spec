@@ -1,0 +1,4 @@
+interface:
+  display_name: "MVP Spec Workflow"
+  short_description: "Manage schema 4 dual-workspace MVP specs with role-isolated --packet dispatch"
+  default_prompt: "Use $dev-mvp-spec with no mode flag and explain its schema 4 session, CLI, --packet, path resolution, and migration modes."
